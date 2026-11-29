@@ -51,16 +51,32 @@ export function parseResponse(raw) {
   try {
     return decode(text);
   } catch (error) {
-    const start = text.indexOf("{");
-    if (start === -1) throw error;
-    let depth = 0;
-    const tokens = /"(?:[^"\\]|\\[\s\S])*"|[{}]/g;
-    tokens.lastIndex = start;
-    for (const match of text.matchAll(tokens)) {
-      if (match[0] === "{") depth += 1;
-      if (match[0] === "}" && --depth === 0) return decode(text.slice(start, match.index + 1));
+    // Her "{" konumunu dene: eşi olmayan bir parantez sonraki geçerli yanıtı engellemesin.
+    // Şemaya uyan nesne yoksa ilk çözülen nesne döner (Python sürümüyle aynı).
+    let first;
+    let tried = 0;
+    for (let start = text.indexOf("{"); start !== -1 && tried < 200; start = text.indexOf("{", start + 1)) {
+      tried += 1;
+      let depth = 0;
+      const tokens = /"(?:[^"\\]|\\[\s\S])*"|[{}]/g;
+      tokens.lastIndex = start;
+      let match;
+      while ((match = tokens.exec(text))) {
+        if (match[0] === "{") depth += 1;
+        else if (match[0] === "}" && --depth === 0) break;
+      }
+      if (!match) continue;
+      let value;
+      try {
+        value = decode(text.slice(start, match.index + 1));
+      } catch {
+        continue;
+      }
+      if (object(value) && "bolumler" in value) return value;
+      if (first === undefined) first = value;
     }
-    throw error;
+    if (first === undefined) throw error;
+    return first;
   }
 }
 

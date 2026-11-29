@@ -343,9 +343,153 @@
       "error": ""
     },
     {
-      "name": "Hatalı ilk JSON nesnesi",
+      "name": "Hatalı ilk nesneden sonraki geçerli yanıt",
       "raw": "Önce {bozuk}. {\"bolumler\":{\"motivasyon\":{\"puan\":2,\"gerekce\":\" Kan\\u0131t gerekir. \",\"soru\":\" Ne yapt\\u0131n? \"},\"kanit\":{\"puan\":2,\"gerekce\":\" Kan\\u0131t gerekir. \",\"soru\":\" Ne yapt\\u0131n? \"},\"uyum\":{\"puan\":2,\"gerekce\":\" Kan\\u0131t gerekir. \",\"soru\":\" Ne yapt\\u0131n? \"},\"gelecek\":{\"puan\":2,\"gerekce\":\" Kan\\u0131t gerekir. \",\"soru\":\" Ne yapt\\u0131n? \"}}}",
-      "error": ""
+      "expected": {
+        "bolumler": {
+          "motivasyon": {
+            "puan": 2,
+            "gerekce": "Kanıt gerekir.",
+            "soru": "Ne yaptın?"
+          },
+          "kanit": {
+            "puan": 2,
+            "gerekce": "Kanıt gerekir.",
+            "soru": "Ne yaptın?"
+          },
+          "uyum": {
+            "puan": 2,
+            "gerekce": "Kanıt gerekir.",
+            "soru": "Ne yaptın?"
+          },
+          "gelecek": {
+            "puan": 2,
+            "gerekce": "Kanıt gerekir.",
+            "soru": "Ne yaptın?"
+          }
+        },
+        "zayif_cumleler": [],
+        "kontrol_listesi": [
+          "Bu alana neden şimdi başvurduğumu açıkladım.",
+          "İddialarımı somut deneyimlerimle destekledim.",
+          "Deneyimimdeki rolümü ve sonucunu belirttim.",
+          "Program açıklamasındaki bir imkânı hedefimle ilişkilendirdim.",
+          "Programdan sonra atacağım adımı belirttim."
+        ],
+        "sinir_kontrolu": {
+          "karakter": {
+            "sayi": 48,
+            "sinir": 25,
+            "asim": 23
+          },
+          "kelime": {
+            "sayi": 7,
+            "sinir": 2,
+            "asim": 5
+          }
+        }
+      }
+    },
+    {
+      "name": "Eşi olmayan parantez sonraki yanıtı engellemez",
+      "raw": "Örnek {kanıt, sonuç gibi düşün.\n{\"bolumler\":{\"motivasyon\":{\"puan\":2,\"gerekce\":\" Kan\\u0131t gerekir. \",\"soru\":\" Ne yapt\\u0131n? \"},\"kanit\":{\"puan\":2,\"gerekce\":\" Kan\\u0131t gerekir. \",\"soru\":\" Ne yapt\\u0131n? \"},\"uyum\":{\"puan\":2,\"gerekce\":\" Kan\\u0131t gerekir. \",\"soru\":\" Ne yapt\\u0131n? \"},\"gelecek\":{\"puan\":2,\"gerekce\":\" Kan\\u0131t gerekir. \",\"soru\":\" Ne yapt\\u0131n? \"}}}",
+      "expected": {
+        "bolumler": {
+          "motivasyon": {
+            "puan": 2,
+            "gerekce": "Kanıt gerekir.",
+            "soru": "Ne yaptın?"
+          },
+          "kanit": {
+            "puan": 2,
+            "gerekce": "Kanıt gerekir.",
+            "soru": "Ne yaptın?"
+          },
+          "uyum": {
+            "puan": 2,
+            "gerekce": "Kanıt gerekir.",
+            "soru": "Ne yaptın?"
+          },
+          "gelecek": {
+            "puan": 2,
+            "gerekce": "Kanıt gerekir.",
+            "soru": "Ne yaptın?"
+          }
+        },
+        "zayif_cumleler": [],
+        "kontrol_listesi": [
+          "Bu alana neden şimdi başvurduğumu açıkladım.",
+          "İddialarımı somut deneyimlerimle destekledim.",
+          "Deneyimimdeki rolümü ve sonucunu belirttim.",
+          "Program açıklamasındaki bir imkânı hedefimle ilişkilendirdim.",
+          "Programdan sonra atacağım adımı belirttim."
+        ],
+        "sinir_kontrolu": {
+          "karakter": {
+            "sayi": 48,
+            "sinir": 25,
+            "asim": 23
+          },
+          "kelime": {
+            "sayi": 7,
+            "sinir": 2,
+            "asim": 5
+          }
+        }
+      }
+    },
+    {
+      "name": "Tırnaklı eşi olmayan parantez",
+      "raw": "Önce: {\"a\" ve sonra\n{\"bolumler\":{\"motivasyon\":{\"puan\":2,\"gerekce\":\" Kan\\u0131t gerekir. \",\"soru\":\" Ne yapt\\u0131n? \"},\"kanit\":{\"puan\":2,\"gerekce\":\" Kan\\u0131t gerekir. \",\"soru\":\" Ne yapt\\u0131n? \"},\"uyum\":{\"puan\":2,\"gerekce\":\" Kan\\u0131t gerekir. \",\"soru\":\" Ne yapt\\u0131n? \"},\"gelecek\":{\"puan\":2,\"gerekce\":\" Kan\\u0131t gerekir. \",\"soru\":\" Ne yapt\\u0131n? \"}}}",
+      "expected": {
+        "bolumler": {
+          "motivasyon": {
+            "puan": 2,
+            "gerekce": "Kanıt gerekir.",
+            "soru": "Ne yaptın?"
+          },
+          "kanit": {
+            "puan": 2,
+            "gerekce": "Kanıt gerekir.",
+            "soru": "Ne yaptın?"
+          },
+          "uyum": {
+            "puan": 2,
+            "gerekce": "Kanıt gerekir.",
+            "soru": "Ne yaptın?"
+          },
+          "gelecek": {
+            "puan": 2,
+            "gerekce": "Kanıt gerekir.",
+            "soru": "Ne yaptın?"
+          }
+        },
+        "zayif_cumleler": [],
+        "kontrol_listesi": [
+          "Bu alana neden şimdi başvurduğumu açıkladım.",
+          "İddialarımı somut deneyimlerimle destekledim.",
+          "Deneyimimdeki rolümü ve sonucunu belirttim.",
+          "Program açıklamasındaki bir imkânı hedefimle ilişkilendirdim.",
+          "Programdan sonra atacağım adımı belirttim."
+        ],
+        "sinir_kontrolu": {
+          "karakter": {
+            "sayi": 48,
+            "sinir": 25,
+            "asim": 23
+          },
+          "kelime": {
+            "sayi": 7,
+            "sinir": 2,
+            "asim": 5
+          }
+        }
+      }
+    },
+    {
+      "name": "Şemasız nesneler tek başına bölüm sayılmaz",
+      "raw": "Not {\"x\":1} ve {\"y\":2}",
+      "error": "Değerlendirme bölümleri eksik."
     },
     {
       "name": "JSON dizisi kök olamaz",

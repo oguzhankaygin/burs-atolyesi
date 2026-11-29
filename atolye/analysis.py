@@ -72,12 +72,27 @@ def parse_response(raw):
         text = fenced.group(1)
     try:
         return json.loads(text)
-    except ValueError:
-        # Model JSON'un önüne/arkasına kısa bir açıklama eklerse ilk nesneyi al.
+    except ValueError as error:
+        # Model JSON'un önüne/arkasına açıklama eklerse her "{" konumunu dene: eşi olmayan bir
+        # parantez sonraki geçerli yanıtı engellemesin. Şemaya uyan nesne yoksa ilk çözüleni döndür.
+        first = None
         start = text.find("{")
-        if start == -1:
-            raise
-        return json.JSONDecoder().raw_decode(text[start:])[0]
+        for _ in range(200):
+            if start == -1:
+                break
+            try:
+                value = json.JSONDecoder().raw_decode(text[start:])[0]
+            except ValueError:
+                pass
+            else:
+                if isinstance(value, dict) and "bolumler" in value:
+                    return value
+                if first is None:
+                    first = value
+            start = text.find("{", start + 1)
+        if first is None:
+            raise error
+        return first
 
 
 def clean_text(value, maximum):
