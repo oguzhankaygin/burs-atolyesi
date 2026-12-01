@@ -40,6 +40,7 @@ body {
   font: 1rem/1.55 system-ui, sans-serif;
 }
 button, input, textarea { font: inherit; }
+input, select, textarea { font-size: max(1rem, 16px); }
 button { cursor: pointer; }
 button:disabled { cursor: wait; opacity: .65; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
