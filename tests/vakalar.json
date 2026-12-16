@@ -682,6 +682,94 @@
           }
         }
       }
+    },
+    {
+      "name": "Türkçe klişe, kanıtsız sıfat ve edilgen anlatım",
+      "form": {
+        "taslak": "Kendimi bildim bileli insanlara yardım etmeyi seven biriyim. Çalışkan, azimli ve sorumluluk sahibi bir öğrenciyim. Lisede bir bilim şenliği düzenlendi ve birçok öğrenciye ulaşıldı. İleride ülkeme faydalı bir birey olmak istiyorum. Eğitimin hayatımızdaki önemi tartışılmaz. Projeyi tamamladım. Kayıp kediyi buldu. Ödülü kazandı. Cevabı bildi. Ekip lideri seçildim. Sonuçlar paylaşıldı mı? İSTANBUL'DA BİR ŞENLİK DÜZENLENDİ."
+      },
+      "expected": {
+        "bolumler": {
+          "motivasyon": {
+            "puan": 2,
+            "gerekce": "Taslakta bir hedef veya zamanlama işareti var.",
+            "soru": "Bu alana yönelmene ne sebep oldu ve neden şimdi başvuruyorsun?"
+          },
+          "kanit": {
+            "puan": 2,
+            "gerekce": "Taslakta bir deneyim, ölçü veya sonuç işareti var.",
+            "soru": "Hangi deneyimde ne yaptın ve sonucunu nasıl gözlemledin?"
+          },
+          "uyum": {
+            "puan": 0,
+            "gerekce": "Programla bağlantıyı görünür kılan bir ayrıntı bulunamadı.",
+            "soru": "Program metnindeki hangi imkân, üzerinde çalıştığın hangi hedefe uyuyor?"
+          },
+          "gelecek": {
+            "puan": 0,
+            "gerekce": "Program sonrasındaki planın taslakta görünmüyor.",
+            "soru": "Programdan sonra öğrendiklerini kiminle, hangi ilk adımla paylaşacaksın?"
+          }
+        },
+        "zayif_cumleler": [
+          {
+            "alinti": "Kendimi bildim bileli insanlara yardım etmeyi seven biriyim.",
+            "tur": "genel/klişe",
+            "aciklama": "Bu ifade sana özgü bir neden göstermiyor.",
+            "oneri": "[Seni başvuruya yönelten deneyim] sırasında [ilgini çeken konuyu] fark ettim."
+          },
+          {
+            "alinti": "Çalışkan, azimli ve sorumluluk sahibi bir öğrenciyim.",
+            "tur": "kanıtsız iddia",
+            "aciklama": "Bu iddiayı destekleyen bir eylem veya sonuç görünmüyor.",
+            "oneri": "[Deneyim] sırasında [üstlendiğin görev] ile [gözlemlediğin sonuç] elde ettim."
+          },
+          {
+            "alinti": "Lisede bir bilim şenliği düzenlendi ve birçok öğrenciye ulaşıldı.",
+            "tur": "pasif",
+            "aciklama": "Edilgen fiil işi kimin yaptığını gizliyor; senin rolün görünmüyor.",
+            "oneri": "[Etkinliği] [kimlerle] birlikte [düzenledim/hazırladım]; ben [üstlendiğin görev] yaptım."
+          },
+          {
+            "alinti": "İleride ülkeme faydalı bir birey olmak istiyorum.",
+            "tur": "genel/klişe",
+            "aciklama": "Bu ifade sana özgü bir neden göstermiyor.",
+            "oneri": "[Seni başvuruya yönelten deneyim] sırasında [ilgini çeken konuyu] fark ettim."
+          },
+          {
+            "alinti": "Eğitimin hayatımızdaki önemi tartışılmaz.",
+            "tur": "genel/klişe",
+            "aciklama": "Bu ifade sana özgü bir neden göstermiyor.",
+            "oneri": "[Seni başvuruya yönelten deneyim] sırasında [ilgini çeken konuyu] fark ettim."
+          },
+          {
+            "alinti": "İSTANBUL'DA BİR ŞENLİK DÜZENLENDİ.",
+            "tur": "pasif",
+            "aciklama": "Edilgen fiil işi kimin yaptığını gizliyor; senin rolün görünmüyor.",
+            "oneri": "[Etkinliği] [kimlerle] birlikte [düzenledim/hazırladım]; ben [üstlendiğin görev] yaptım."
+          }
+        ],
+        "kontrol_listesi": [
+          "Bu alana neden şimdi başvurduğumu açıkladım.",
+          "İddialarımı somut deneyimlerimle destekledim.",
+          "Deneyimimdeki rolümü ve sonucunu belirttim.",
+          "Program açıklamasındaki bir imkânı hedefimle ilişkilendirdim.",
+          "Programdan sonra atacağım adımı belirttim.",
+          "Soruya odaklandım ve varsa uzunluk sınırına uydum."
+        ],
+        "sinir_kontrolu": {
+          "karakter": {
+            "sayi": 422,
+            "sinir": 25,
+            "asim": 397
+          },
+          "kelime": {
+            "sayi": 54,
+            "sinir": 2,
+            "asim": 52
+          }
+        }
+      }
     }
   ]
 }

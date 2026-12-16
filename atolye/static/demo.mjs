@@ -3,7 +3,26 @@ import { checklist, trim, wordCount } from "./analysis.mjs";
 const cliches = [
   "kendimi geliştirmek", "fark yaratmak", "hayallerimi gerçekleştirmek",
   "çocukluğumdan beri", "büyük bir fırsat", "en büyük hayalim",
+  "kendimi bildim bileli",
+  "ülkeme faydalı",
+  "topluma faydalı",
+  "faydalı bir birey",
+  "ülkeme hizmet",
+  "insanlara yardım etmeyi seven",
+  "yüzünü güldür",
+  "önemi tartışılmaz",
+  "tartışılmaz bir gerçek",
+  "hayatımın dönüm noktası",
+  "sınırlarımı zorla",
+  "potansiyelimi",
+  "en iyi versiyon",
+  "elimden gelenin en iyisini",
+  "hayatımı değiştir",
+  "gurur kaynağı",
 ];
+const claims = /başarılı|lider|etkili|yetenek|beceri|disiplin|çalışkan|azimli|sorumluluk sahibi|özverili|hırslı|kararlı|çok yönlü|takım oyuncusu/u;
+// Cümle sonundaki edilgen fiil öğrencinin kendi rolünü gizler: "şenlik düzenlendi" yerine "şenliği düzenledim".
+const passive = /(?<![\p{L}\p{N}_])(?!(?:bildi|buldu|güldü|sildi|kıldı)(?![\p{L}\p{N}_]))[\p{L}\p{N}_]*(?:[ıiuü]l|(?:düzenle|hazırla|sağla|tamamla|planla|destekle|başla|kutla|gözle|belirle|ödüllendiril)n)(?:dı|di|du|dü|mıştır|miştir|muştur|müştür|mıştı|mişti|muştu|müştü)[.!?]*$/u;
 const evidencePattern = /\p{Nd}|(?<![\p{L}\p{N}_])(?:proje|atölye|araştırma|staj|gönüllü|rapor|ekip)/u;
 const stopWords = new Set(["program", "programa", "programın", "başvuru", "olarak", "kendi", "birlikte"]);
 const lowerTurkish = (text) => text.replaceAll("I", "ı").replaceAll("İ", "i").toLowerCase();
@@ -51,7 +70,7 @@ export function demoResponse(form) {
   for (const [match] of form.taslak.matchAll(sentences)) {
     const sentence = trim(match);
     if (!sentence) continue;
-    const plain = sentence.toLowerCase();
+    const plain = lowerTurkish(sentence);
     let issue;
     if (cliches.some((item) => plain.includes(item))) {
       issue = ["genel/klişe", "Bu ifade sana özgü bir neden göstermiyor.",
@@ -59,9 +78,12 @@ export function demoResponse(form) {
     } else if (wordCount(sentence) > 28) {
       issue = ["uzun", "Cümlenin ana fikrini takip etmek zorlaşıyor.",
         "[Cümlenin ana fikri]. [Bu fikri destekleyen tek ayrıntı]."];
-    } else if (/başarılı|lider|etkili|yetenek|beceri|disiplin/.test(plain) && !evidencePattern.test(plain)) {
+    } else if (claims.test(plain) && !evidencePattern.test(plain)) {
       issue = ["kanıtsız iddia", "Bu iddiayı destekleyen bir eylem veya sonuç görünmüyor.",
         "[Deneyim] sırasında [üstlendiğin görev] ile [gözlemlediğin sonuç] elde ettim."];
+    } else if (passive.test(plain)) {
+      issue = ["pasif", "Edilgen fiil işi kimin yaptığını gizliyor; senin rolün görünmüyor.",
+        "[Etkinliği] [kimlerle] birlikte [düzenledim/hazırladım]; ben [üstlendiğin görev] yaptım."];
     } else {
       continue;
     }
