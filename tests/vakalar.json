@@ -770,6 +770,72 @@
           }
         }
       }
+    },
+    {
+      "name": "Konu dışı cümleler (en çok iki)",
+      "form": {
+        "taslak": "Sıcaklık ölçümü yaptım ve veri topladım. En sevdiğim yemek annemin yaptığı mantı, her bayram mutlaka hazırlanır ve sofrada herkes toplanır. Küçük kardeşim geçen yıl yüzme kursuna yazıldı ve madalya kazanınca bütün aile çok sevindi. Komşumuzun kedisi her sabah balkonumuza gelir, mama bekler ve güneşte uzun uzun uyur. Atölyede ölçümlerimi yorumlamayı öğrenmek istiyorum, çünkü mahallemizdeki sıcak noktaları merak ediyorum.",
+        "karakter_siniri": null,
+        "kelime_siniri": null
+      },
+      "expected": {
+        "bolumler": {
+          "motivasyon": {
+            "puan": 2,
+            "gerekce": "Taslakta bir hedef veya zamanlama işareti var.",
+            "soru": "Bu alana yönelmene ne sebep oldu ve neden şimdi başvuruyorsun?"
+          },
+          "kanit": {
+            "puan": 1,
+            "gerekce": "Taslakta bir deneyim, ölçü veya sonuç işareti var.",
+            "soru": "Hangi deneyimde ne yaptın ve sonucunu nasıl gözlemledin?"
+          },
+          "uyum": {
+            "puan": 2,
+            "gerekce": "Taslak ve program açıklamasında ortak sözcükler var.",
+            "soru": "Program metnindeki hangi imkân, üzerinde çalıştığın hangi hedefe uyuyor?"
+          },
+          "gelecek": {
+            "puan": 0,
+            "gerekce": "Program sonrasındaki planın taslakta görünmüyor.",
+            "soru": "Programdan sonra öğrendiklerini kiminle, hangi ilk adımla paylaşacaksın?"
+          }
+        },
+        "zayif_cumleler": [
+          {
+            "alinti": "En sevdiğim yemek annemin yaptığı mantı, her bayram mutlaka hazırlanır ve sofrada herkes toplanır.",
+            "tur": "konu dışı",
+            "aciklama": "Bu cümle soruyla, programla veya deneyimlerinle bağlantı kurmuyor.",
+            "oneri": "[Bu ayrıntı] bana [soruyla ilgili kazanım] kazandırdı; programda [ilgili imkân] ile sürdürmek istiyorum."
+          },
+          {
+            "alinti": "Küçük kardeşim geçen yıl yüzme kursuna yazıldı ve madalya kazanınca bütün aile çok sevindi.",
+            "tur": "konu dışı",
+            "aciklama": "Bu cümle soruyla, programla veya deneyimlerinle bağlantı kurmuyor.",
+            "oneri": "[Bu ayrıntı] bana [soruyla ilgili kazanım] kazandırdı; programda [ilgili imkân] ile sürdürmek istiyorum."
+          }
+        ],
+        "kontrol_listesi": [
+          "Bu alana neden şimdi başvurduğumu açıkladım.",
+          "İddialarımı somut deneyimlerimle destekledim.",
+          "Deneyimimdeki rolümü ve sonucunu belirttim.",
+          "Program açıklamasındaki bir imkânı hedefimle ilişkilendirdim.",
+          "Programdan sonra atacağım adımı belirttim.",
+          "Soruya odaklandım ve varsa uzunluk sınırına uydum."
+        ],
+        "sinir_kontrolu": {
+          "karakter": {
+            "sayi": 423,
+            "sinir": null,
+            "asim": 0
+          },
+          "kelime": {
+            "sayi": 58,
+            "sinir": null,
+            "asim": 0
+          }
+        }
+      }
     }
   ]
 }

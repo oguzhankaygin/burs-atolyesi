@@ -31,6 +31,18 @@ PASSIVE = re.compile(r"(?<!\w)(?!(?:bildi|buldu|güldü|sildi|kıldı)\b)\w*(?:[
 EVIDENCE = r"\d|\b(?:proje|atölye|araştırma|staj|gönüllü|rapor|ekip)\w*"
 WORD = re.compile(r"[^\W\d_]{5,}", re.UNICODE)
 STOP_WORDS = {"program", "programa", "programın", "başvuru", "olarak", "kendi", "birlikte"}
+# Konu dışı: soru, program ve deneyimlerle hiçbir ortak kök (ilk 5 harf) taşımayan, hedef/kanıt/gelecek
+# işareti de olmayan uzun cümle. Taslak bağlamla hiç örtüşmüyorsa kural çalışmaz (kısa program metni).
+ANCHORS = re.compile(r"istiyorum|hedef|ilgi|başvur|öğren|sonra|gelecek|katkı|amacım|neden|çünkü")
+OFF_TOPIC_LIMIT = 2
+
+
+def _lower(text):
+    return text.translate(str.maketrans("Iİ", "ıi")).lower()
+
+
+def _stems(text):
+    return {word[:5] for word in WORD.findall(text) if word not in STOP_WORDS}
 
 
 def demo_response(form):
@@ -73,6 +85,10 @@ def demo_response(form):
             "Programdan sonra öğrendiklerini kiminle, hangi ilk adımla paylaşacaksın?",
         ),
     }
+    context = _stems(_lower(" ".join(
+        form[key] for key in ("soru", "program_adi", "program_aciklamasi", "deneyimler"))))
+    topic_check = bool(_stems(lower) & context)
+    off_topic = 0
     weak = []
     for match in re.finditer(r".+?(?:[!?]+|\.(?!\S)|$)", draft, re.M):
         sentence = match.group().strip()
@@ -91,6 +107,11 @@ def demo_response(form):
         elif PASSIVE.search(plain):
             issue = ("pasif", "Edilgen fiil işi kimin yaptığını gizliyor; senin rolün görünmüyor.",
                      "[Etkinliği] [kimlerle] birlikte [düzenledim/hazırladım]; ben [üstlendiğin görev] yaptım.")
+        elif (topic_check and off_topic < OFF_TOPIC_LIMIT and len(sentence.split()) >= 8
+              and not ANCHORS.search(plain) and not _stems(plain) & context):
+            off_topic += 1
+            issue = ("konu dışı", "Bu cümle soruyla, programla veya deneyimlerinle bağlantı kurmuyor.",
+                     "[Bu ayrıntı] bana [soruyla ilgili kazanım] kazandırdı; programda [ilgili imkân] ile sürdürmek istiyorum.")
         else:
             continue
         kind, explanation, suggestion = issue

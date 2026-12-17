@@ -46,7 +46,7 @@ Sunucuda sağlayıcıyla değerlendirme, kullanılan API hesabına maliyet doğu
 
 ## Demo modu
 
-Anahtar bulunmadığında demo otomatik açılır. Anahtarlı bir ortamda zorlamak için `python3 -m atolye --demo` kullan. Üstte **Demo modu** rozeti görünür. Demo yerel olarak çalışır ve klişe ifadeler, cümle uzunluğu ve somutluk işaretleri gibi basit kurallarla geri bildirim verir.
+Anahtar bulunmadığında demo otomatik açılır. Anahtarlı bir ortamda zorlamak için `python3 -m atolye --demo` kullan. Üstte **Demo modu** rozeti görünür. Demo yerel olarak çalışır ve klişe ifadeler, cümle uzunluğu, somutluk işaretleri, edilgen anlatım ve konu dışı cümleler gibi basit kurallarla geri bildirim verir. Konu dışı uyarısı, soruyla, program metniyle ve deneyimlerinle hiçbir ortak sözcük kökü taşımayan, hedef veya gerekçe de içermeyen uzun cümleler için verilir (en çok iki cümle); taslak bu metinlerle hiç örtüşmüyorsa uyarı verilmez.
 
 ## Gizlilik
 

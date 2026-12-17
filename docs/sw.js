@@ -1,7 +1,7 @@
 "use strict";
 
 // Ağ öncelikli önbellek: çevrimiçiyken güncel dosya, bağlantı yokken son kopya.
-const CACHE = "burs-atolyesi-v5";
+const CACHE = "burs-atolyesi-v6";
 const DOSYALAR = ["./", "./analysis.mjs", "./app.js", "./config.mjs", "./demo.mjs", "./ikon-192.png", "./ikon-512.png", "./ikon.svg", "./index.html", "./manifest.webmanifest", "./prompt.mjs", "./style.css"];
 
 self.addEventListener("install", event => {
